@@ -1,13 +1,10 @@
 package dao;
 
-import db.koneksi;
 import exeption.DataAccessException;
 import model.Presensi;
-import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 
 /** Pemilik: Rizky Ramadhan (6304250057). */
@@ -25,7 +22,6 @@ public class PresensiDao extends BaseDao<Presensi> {
 
     @Override
     protected void isiParameter(PreparedStatement ps, Presensi p) throws SQLException {
-        // Urutan wajib sama dengan kolomData()
         ps.setInt(1, p.getIdPertemuan());
         ps.setInt(2, p.getIdMahasiswa());
         ps.setString(3, p.getStatus());
@@ -41,21 +37,19 @@ public class PresensiDao extends BaseDao<Presensi> {
         return p;
     }
 
-    /** Method pencarian khas modul presensi berdasarkan ID Pertemuan. */
+    // 1. Pencarian yang mengembalikan satu objek
+    public Presensi cariSatuPertemuan(int idPertemuan) throws DataAccessException {
+        List<Presensi> hasil = cariDengan("id_pertemuan", idPertemuan);
+        return hasil.isEmpty() ? null : hasil.get(0);
+    }
+
+    // 2. Pencarian yang mengembalikan List berdasarkan ID Pertemuan
     public List<Presensi> cariPertemuan(int idPertemuan) throws DataAccessException {
-        String sql = "SELECT * FROM presensi WHERE id_pertemuan = ? ORDER BY id";
-        List<Presensi> hasil = new ArrayList<Presensi>();
-        try (Connection c = koneksi.buka();
-             PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, idPertemuan);
-            try (ResultSet r = ps.executeQuery()) {
-                while (r.next()) {
-                    hasil.add(dariBaris(r));
-                }
-            }
-        } catch (SQLException e) {
-            throw new DataAccessException("gagal mencari presensi berdasarkan pertemuan", e);
-        }
-        return hasil;
+        return cariDengan("id_pertemuan", idPertemuan);
+    }
+
+    // 3. Pencarian yang mengembalikan List berdasarkan ID Mahasiswa
+    public List<Presensi> cariMahasiswa(int idMahasiswa) throws DataAccessException {
+        return cariDengan("id_mahasiswa", idMahasiswa);
     }
 }

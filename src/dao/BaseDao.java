@@ -116,6 +116,39 @@ public abstract class BaseDao<T extends BaseEntity> {
         return sb.toString();
     }
 
+    protected List<T> cariDengan(String kolom, Object nilai)
+            throws DataAccessException {
+        if (!kolomDiizinkan(kolom)) {
+            throw new DataAccessException("kolom '" + kolom
+                    + "' bukan milik tabel " + namaTabel(), null);
+        }
+        String sql = "SELECT * FROM " + namaTabel()
+                + " WHERE " + kolom + " = ? ORDER BY id";
+        List<T> hasil = new ArrayList<T>();
+        try (Connection c = koneksi.buka();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setObject(1, nilai);
+            try (ResultSet r = ps.executeQuery()) {
+                while (r.next()) {
+                    hasil.add(dariBaris(r));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("gagal mencari data " + namaTabel(), e);
+        }
+        return hasil;
+    }
+
+    /** Hanya nama kolom yang ditulis sendiri oleh DAO turunan yang diizinkan. */
+    private boolean kolomDiizinkan(String kolom) {
+        for (String k : kolomData()) {
+            if (k.equals(kolom)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public String lihatSqlInsert() { return sqlInsert(); }
     public String lihatSqlUpdate() { return sqlUpdate(); }
 }

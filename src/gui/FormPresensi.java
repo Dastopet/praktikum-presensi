@@ -4,8 +4,10 @@ import dao.PresensiDao;
 import exeption.AppException;
 import exeption.ValidationException;
 import model.Presensi;
+
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -19,16 +21,16 @@ import java.util.List;
 public class FormPresensi extends BaseForm {
     private final PresensiDao dao = new PresensiDao();
 
-    // Jangan diinisialisasi di baris deklarasi
     private JTextField txtIdPertemuan;
     private JTextField txtIdMahasiswa;
     private JTextField txtStatus;
+    private JTextField txtCariPertemuan;
     private GenericTableModel<Presensi> model;
     private JTable tabel;
     private int idTerpilih;
 
     public FormPresensi() {
-        super("Presensi Praktikum — Data Kehadiran", 720, 440);
+        super("Presensi Praktikum — Data Kehadiran", 740, 460);
         muatTabel();
     }
 
@@ -37,6 +39,7 @@ public class FormPresensi extends BaseForm {
         txtIdPertemuan = new JTextField();
         txtIdMahasiswa = new JTextField();
         txtStatus = new JTextField();
+        txtCariPertemuan = new JTextField(12);
 
         String[] label = {"ID Pertemuan", "ID Mahasiswa", "Status (Hadir/Izin/Sakit/Alpha)"};
         JComponent[] isian = {txtIdPertemuan, txtIdMahasiswa, txtStatus};
@@ -68,6 +71,20 @@ public class FormPresensi extends BaseForm {
         panelTombol.add(btnUbah);
         panelTombol.add(btnHapus);
 
+        JButton btnCari = new JButton("Cari Pertemuan");
+        JButton btnSemua = new JButton("Tampilkan Semua");
+        btnCari.addActionListener(e -> cariPertemuan());
+        btnSemua.addActionListener(e -> {
+            txtCariPertemuan.setText("");
+            muatTabel();
+        });
+
+        JPanel panelCari = new JPanel();
+        panelCari.add(new JLabel("ID Pertemuan:"));
+        panelCari.add(txtCariPertemuan);
+        panelCari.add(btnCari);
+        panelCari.add(btnSemua);
+
         JPanel atas = new JPanel(new BorderLayout());
         atas.add(panelIsian("Isian Presensi", label, isian), BorderLayout.CENTER);
         atas.add(panelTombol, BorderLayout.SOUTH);
@@ -75,12 +92,12 @@ public class FormPresensi extends BaseForm {
         setLayout(new BorderLayout(8, 8));
         add(atas, BorderLayout.NORTH);
         add(new JScrollPane(tabel), BorderLayout.CENTER);
+        add(panelCari, BorderLayout.SOUTH);
     }
 
     private void muatTabel() {
         try {
-            List<Presensi> daftar = dao.ambilSemua();
-            model.isiUlang(daftar);
+            model.isiUlang(dao.ambilSemua());
         } catch (AppException e) {
             tampilkanKesalahan(e);
         }
@@ -167,6 +184,26 @@ public class FormPresensi extends BaseForm {
             } else {
                 pesan("Tidak ada baris yang terhapus.");
             }
+        } catch (AppException e) {
+            tampilkanKesalahan(e);
+        }
+    }
+
+    private void cariPertemuan() {
+        String teks = txtCariPertemuan.getText().trim();
+        if (teks.isEmpty()) {
+            muatTabel();
+            return;
+        }
+        try {
+            int idPertemuan = Integer.parseInt(teks);
+            List<Presensi> hasil = dao.cariPertemuan(idPertemuan);
+            model.isiUlang(hasil);
+            if (hasil.isEmpty()) {
+                pesan("Tidak ada data presensi untuk ID Pertemuan " + idPertemuan + ".");
+            }
+        } catch (NumberFormatException e) {
+            tampilkanKesalahan(new ValidationException("ID Pertemuan pencarian", "harus berupa angka bulat"));
         } catch (AppException e) {
             tampilkanKesalahan(e);
         }
