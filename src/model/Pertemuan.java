@@ -1,6 +1,6 @@
 package model;
 
-import exeption.ValidationException;
+import exception.ValidationException;
 
 public class Pertemuan extends BaseEntity {
     private String nomor;
