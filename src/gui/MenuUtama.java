@@ -19,22 +19,22 @@ public class MenuUtama extends BaseForm {
         JButton btnPresensi = new JButton("Data Presensi");
         JButton btnMataKuliah = new JButton("Data Mata Kuliah");
         // Tambahkan tombol form anggota tim lain di sini jika sudah tersedia di package gui:
-        // JButton btnMahasiswa = new JButton("Data Mahasiswa");
-        // JButton btnPertemuan = new JButton("Data Pertemuan");
+         JButton btnMahasiswa = new JButton("Data Mahasiswa");
+         JButton btnPertemuan = new JButton("Data Pertemuan");
         JButton btnKeluar = new JButton("Keluar");
 
         btnPresensi.addActionListener(e -> new FormPresensi().setVisible(true));
-        //btnMataKuliah.addActionListener(e -> new FormMataKuliah().setVisible(true));
-        // btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
-        // btnPertemuan.addActionListener(e -> new FormPertemuan().setVisible(true));
+//      btnMataKuliah.addActionListener(e -> new FormMataKuliah().setVisible(true));
+//      btnMahasiswa.addActionListener(e -> new FormMahasiswa().setVisible(true));
+//      btnPertemuan.addActionListener(e -> new FormPertemuan().setVisible(true));
         btnKeluar.addActionListener(e -> dispose());
 
         JPanel isi = new JPanel(new GridLayout(0, 1, 8, 8));
         isi.setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 24));
         isi.add(btnPresensi);
         isi.add(btnMataKuliah);
-        // isi.add(btnMahasiswa);
-        // isi.add(btnPertemuan);
+        isi.add(btnMahasiswa);
+        isi.add(btnPertemuan);
         isi.add(btnKeluar);
 
         JLabel judul = new JLabel("Sistem Presensi Praktikum", JLabel.CENTER);
