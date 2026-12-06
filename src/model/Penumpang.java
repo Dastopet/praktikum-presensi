@@ -1,6 +1,7 @@
 package model;
 
-import exeption.ValidationException;
+import exception.ValidationException;
+
 public class Penumpang extends BaseEntity {
     private String nik;
     private String nama;
@@ -8,7 +9,6 @@ public class Penumpang extends BaseEntity {
     private String alamat;
 
     public Penumpang() {
-
     }
 
     public Penumpang(String nik, String nama, String telepon, String alamat) {
@@ -18,41 +18,20 @@ public class Penumpang extends BaseEntity {
         this.alamat = alamat;
     }
 
-    public String getNik() {
-        return nik;
-    }
+    public String getNik() { return nik; }
+    public void setNik(String nik) { this.nik = nik; }
 
-    public void setNik(String nik) {
-        this.nik = nik;
-    }
+    public String getNama() { return nama; }
+    public void setNama(String nama) { this.nama = nama; }
 
-    public String getNama() {
-        return nama;
-    }
+    public String getTelepon() { return telepon; }
+    public void setTelepon(String telepon) { this.telepon = telepon; }
 
-    public void setNama(String nama) {
-        this.nama = nama;
-    }
-
-    public String getTelepon() {
-        return telepon;
-    }
-
-    public void setTelepon(String telepon) {
-        this.telepon = telepon;
-    }
-
-    public String getAlamat() {
-        return alamat;
-    }
-
-    public void setAlamat(String alamat) {
-        this.alamat = alamat;
-    }
+    public String getAlamat() { return alamat; }
+    public void setAlamat(String alamat) { this.alamat = alamat; }
 
     @Override
     public void validasi() throws ValidationException {
-
         if (nik == null || nik.trim().isEmpty()) {
             throw new ValidationException("NIK", "tidak boleh kosong");
         }
@@ -66,6 +45,6 @@ public class Penumpang extends BaseEntity {
 
     @Override
     public String label() {
-        return nama + " (" + nik + ")";
+        return nama + "(" + nik + ")";
     }
 }
