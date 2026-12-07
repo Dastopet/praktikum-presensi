@@ -3,6 +3,7 @@ package dao;
 import db.koneksi;
 import exeption.DataAccessException;
 import exeption.ValidationException;
+import exeption.AppException;
 import model.BaseEntity;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -20,7 +21,7 @@ public abstract class BaseDao<T extends BaseEntity> {
     protected abstract void isiParameter(PreparedStatement ps, T objek) throws SQLException;
     protected abstract T dariBaris(ResultSet r) throws SQLException;
 
-    public void simpan(T objek) throws ValidationException, DataAccessException {
+    public void simpan(T objek) throws AppException {
         objek.validasi();
         try (Connection c = koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sqlInsert(), Statement.RETURN_GENERATED_KEYS)) {
