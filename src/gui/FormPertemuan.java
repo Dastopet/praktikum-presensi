@@ -17,7 +17,7 @@ import java.util.List;
 
 public class FormPertemuan extends BaseForm {
 
-//    private final PertemuanDao dao = new PertemuanDao();
+    private final PertemuanDao dao = new PertemuanDao();
 
     private JTextField txtNomor;
     private JTextField txtTanggal;
