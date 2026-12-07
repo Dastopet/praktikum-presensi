@@ -3,7 +3,7 @@ package gui;
 
 
 import dao.MataKuliahDao;
-import exception.AppException;
+import exeption.AppException;
 import model.MataKuliah;
 import javax.swing.JButton;
 import javax.swing.JComponent;

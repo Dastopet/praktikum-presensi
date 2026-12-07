@@ -1,8 +1,8 @@
 package konsol;
 
-import db.Koneksi;
-import exception.DataAccessException;
-import exception.ValidationException;
+import db.koneksi;
+import exeption.DataAccessException;
+import exeption.ValidationException;
 import model.MataKuliah;
 
 import java.sql.Connection;
@@ -18,7 +18,7 @@ public class MataKuliahKonsol {
     public void simpan(MataKuliah m) throws ValidationException, DataAccessException {
         m.validasi();
         String sql = "INSERT INTO matakuliah(kode, nama) VALUES(?, ?)";
-        try (Connection c = Koneksi.buka();
+        try (Connection c = koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, m.getKode());
             ps.setString(2, m.getNama());
@@ -36,7 +36,7 @@ public class MataKuliahKonsol {
     public List<MataKuliah> ambilSemua() throws DataAccessException {
         String sql = "SELECT id, kode, nama FROM matakuliah ORDER BY kode";
         List<MataKuliah> hasil = new ArrayList<MataKuliah>();
-        try (Connection c = Koneksi.buka();
+        try (Connection c = koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sql);
              ResultSet r = ps.executeQuery()) {
             while (r.next()) {
@@ -50,7 +50,7 @@ public class MataKuliahKonsol {
 
     public MataKuliah cariKode(String kode) throws DataAccessException {
         String sql = "SELECT id, kode, nama FROM matakuliah WHERE kode=?";
-        try (Connection c = Koneksi.buka();
+        try (Connection c = koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, kode);
             try (ResultSet r = ps.executeQuery()) {
@@ -64,7 +64,7 @@ public class MataKuliahKonsol {
     public boolean ubah(MataKuliah m) throws ValidationException, DataAccessException {
         m.validasi();
         String sql = "UPDATE matakuliah SET kode=?, nama=? WHERE id=?";
-        try (Connection c = Koneksi.buka();
+        try (Connection c = koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, m.getKode());
             ps.setString(2, m.getNama());
@@ -77,7 +77,7 @@ public class MataKuliahKonsol {
 
     public boolean hapus(int id) throws DataAccessException {
         String sql = "DELETE FROM matakuliah WHERE id=?";
-        try (Connection c = Koneksi.buka();
+        try (Connection c = koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, id);
             return ps.executeUpdate() == 1;

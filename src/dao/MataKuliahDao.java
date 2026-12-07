@@ -1,7 +1,7 @@
 package dao;
 
-import db.Koneksi;
-import exception.DataAccessException;
+import db.koneksi;
+import exeption.DataAccessException;
 import model.MataKuliah;
 
 import java.sql.Connection;
@@ -38,7 +38,7 @@ public class MataKuliahDao extends BaseDao<MataKuliah> {
 
     public MataKuliah cariKode(String kode) throws DataAccessException {
         String sql = "SELECT * FROM matakuliah WHERE kode = ?";
-        try (Connection c = Koneksi.buka();
+        try (Connection c = koneksi.buka();
              PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, kode);
             try (ResultSet r = ps.executeQuery()) {

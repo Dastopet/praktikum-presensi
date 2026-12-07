@@ -1,7 +1,7 @@
 package uji;
 
 import dao.MataKuliahDao;
-import exception.AppException;
+import exeption.AppException;
 import model.MataKuliah;
 
 import java.util.List;

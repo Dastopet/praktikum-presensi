@@ -1,7 +1,13 @@
 package dao;
 
+import exeption.AppException;
 import exeption.DataAccessException;
+import exeption.PresensiGandaException;
+import exeption.ValidationException;
+import model.Mahasiswa;
+import model.Pertemuan;
 import model.Presensi;
+
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -9,6 +15,9 @@ import java.util.List;
 
 /** Pemilik: Rizky Ramadhan (6304250057). */
 public class PresensiDao extends BaseDao<Presensi> {
+
+    private final PertemuanDao pertemuanDao = new PertemuanDao();
+    private final MahasiswaDao mahasiswaDao = new MahasiswaDao();
 
     @Override
     protected String namaTabel() {
@@ -51,5 +60,29 @@ public class PresensiDao extends BaseDao<Presensi> {
     // 3. Pencarian yang mengembalikan List berdasarkan ID Mahasiswa
     public List<Presensi> cariMahasiswa(int idMahasiswa) throws DataAccessException {
         return cariDengan("id_mahasiswa", idMahasiswa);
+    }
+
+    // 4. Aturan bisnis: satu mahasiswa hanya boleh tercatat sekali per pertemuan
+    @Override
+    public void simpan(Presensi p) throws AppException {
+        p.validasi();
+
+        Pertemuan pertemuan = pertemuanDao.cariId(p.getIdPertemuan());
+        if (pertemuan == null) {
+            throw new ValidationException("pertemuan", "tidak ditemukan");
+        }
+
+        Mahasiswa mahasiswa = mahasiswaDao.cariId(p.getIdMahasiswa());
+        if (mahasiswa == null) {
+            throw new ValidationException("mahasiswa", "tidak ditemukan");
+        }
+
+        for (Presensi lain : cariMahasiswa(p.getIdMahasiswa())) {
+            if (lain.getIdPertemuan() == p.getIdPertemuan()) {
+                throw new PresensiGandaException(mahasiswa.getNama(), p.getIdPertemuan());
+            }
+        }
+
+        super.simpan(p);
     }
 }

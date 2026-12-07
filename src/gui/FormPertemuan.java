@@ -1,7 +1,7 @@
 package gui;
 
 import dao.PertemuanDao;
-import exception.AppException;
+import exeption.AppException;
 import model.Pertemuan;
 
 import javax.swing.JButton;
@@ -17,7 +17,7 @@ import java.util.List;
 
 public class FormPertemuan extends BaseForm {
 
-    private final PertemuanDao dao = new PertemuanDao();
+//    private final PertemuanDao dao = new PertemuanDao();
 
     private JTextField txtNomor;
     private JTextField txtTanggal;
