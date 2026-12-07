@@ -1,6 +1,6 @@
 package dao;
 
-import exception.DataAccessException;
+import exeption.DataAccessException;
 import model.Pertemuan;
 
 import java.sql.PreparedStatement;
