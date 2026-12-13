@@ -1,12 +1,13 @@
 package gui;
 
 import exeption.AppException;
+import util.Catatan;
 
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.BorderFactory;
 import javax.swing.JComponent;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
@@ -25,14 +26,6 @@ public abstract class BaseForm extends JFrame {
     /** Wajib diisi tiap modul. */
     protected abstract void susunKomponen();
 
-    /**
-     * Panel isian dengan lebar label dan lebar isian yang terpisah.
-     *
-     * Kolom label diletakkan di WEST sehingga lebarnya hanya selebar label
-     * terpanjang; kolom isian diletakkan di CENTER sehingga mendapat sisa ruang.
-     * Lebar isian diatur lewat jumlah kolom pada JTextField, misalnya
-     * new JTextField(12).
-     */
     protected JPanel panelIsian(String judulBingkai, String[] label, JComponent[] isian) {
         int baris = label.length;
         JPanel kolomLabel = new JPanel(new GridLayout(baris, 1, 6, 6));
@@ -50,6 +43,7 @@ public abstract class BaseForm extends JFrame {
 
     /** Satu-satunya cara menampilkan kesalahan. */
     protected void tampilkanKesalahan(AppException e) {
+        Catatan.kesalahan(e);
         JOptionPane.showMessageDialog(this, e.pesanPengguna(),
                 "Kesalahan", JOptionPane.ERROR_MESSAGE);
     }

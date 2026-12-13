@@ -41,5 +41,15 @@ public class Presensi extends BaseEntity {
         if (status == null || status.trim().isEmpty()) {
             throw new ValidationException("Status", "tidak boleh kosong");
         }
+        if (status == null || status.trim().isEmpty()) {
+            throw new ValidationException("status", "tidak boleh kosong");
+        }
+        String s = status.trim();
+        if (!s.equalsIgnoreCase("Hadir")
+                && !s.equalsIgnoreCase("Izin")
+                && !s.equalsIgnoreCase("Sakit")
+                && !s.equalsIgnoreCase("Alpha")) {
+            throw new ValidationException("status", "tidak dikenal: " + status);
+        }
     }
 }

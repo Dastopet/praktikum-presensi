@@ -1,18 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="praktikum-presensi:jar" />
+    </artifacts-to-build>
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8db49cba-7958-4e60-8ce1-e19d8ed2486b" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_16_11_2026_23_15_[Changes]/shelved.patch" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/out/production/praktikum-presensi/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="8db49cba-7958-4e60-8ce1-e19d8ed2486b" name="Changes" comment="perbaikan koneksi database pada mahasiswa (upload mahasiswa sesuai permintaan karena terjadi kendala pada pemilik modul asli) menambahan UjiPresensiGanda untuk pengetesan aturan bisnis, dan perubahan base dao yang mana merupa dari ValidationException dan DataAccessException menjadi AppException seperti yang ada pada jobsheet">
+      <change afterPath="$PROJECT_DIR$/.idea/artifacts/praktikum_presensi_jar.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/META-INF/MANIFEST.MF" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/exeption/DataDirujukException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/exeption/KoneksiGagalException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/presensi.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/uji/Penguji.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/uji/UjiSkenarioGagal.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/util/Catatan.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dao/BaseDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/dao/BaseDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dao/PresensiDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/dao/PresensiDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db/koneksi.java" beforeDir="false" afterPath="$PROJECT_DIR$/db/koneksi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/AppException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/AppException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/AturanBisnisException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/AturanBisnisException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/DataAccessException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/DataAccessException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/ValidationException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/ValidationException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/BaseForm.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/BaseForm.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/MenuUtama.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/MenuUtama.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/Pertemuan.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/Pertemuan.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/Presensi.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/Presensi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/praktikum-presensi/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/praktikum-presensi/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Exception" />
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -31,62 +62,65 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000086179985" />
-      <entry key="MS500" value="1.0243826712554283" />
-      <entry key="S2" value="1.3951575833849985" />
-      <entry key="S5" value="1.6897760775544115" />
-      <entry key="S10" value="1.8305275962937468" />
-      <entry key="S30" value="1.9425286402444546" />
-      <entry key="S60" value="2.08850012210395" />
-      <entry key="M2" value="3.0097574195321704" />
-      <entry key="M5" value="5.965657776205099" />
-      <entry key="M10" value="8.2876774610343" />
-      <entry key="M15" value="9.336876396756553" />
-      <entry key="M30" value="10.564091919295842" />
-      <entry key="H1" value="11.253843591870675" />
-      <entry key="H2" value="11.619587765869468" />
-      <entry key="H4" value="11.807923687263111" />
-      <entry key="D1" value="11.967724357484778" />
-      <entry key="W1" value="11.995382713172363" />
+      <entry key="MS100" value="3.693696254941807E-13" />
+      <entry key="MS500" value="0.0032620621852670678" />
+      <entry key="S2" value="0.23898632939843553" />
+      <entry key="S5" value="0.564091084409334" />
+      <entry key="S10" value="0.7511851875823328" />
+      <entry key="S30" value="0.9590179767790695" />
+      <entry key="S60" value="1.1770822461552364" />
+      <entry key="M2" value="1.4493678823591682" />
+      <entry key="M5" value="1.7316822323597254" />
+      <entry key="M10" value="1.8629837113440029" />
+      <entry key="M15" value="2.0801934077265947" />
+      <entry key="M30" value="7.153512412225138" />
+      <entry key="H1" value="32.72548425146173" />
+      <entry key="H2" value="79.46735150338698" />
+      <entry key="H4" value="126.30651562317456" />
+      <entry key="D1" value="187.42745863464057" />
+      <entry key="W1" value="200.6950253606705" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.366576133744088E-267" />
-      <entry key="S2" value="2.20561709974351E-67" />
-      <entry key="S5" value="2.1747635631375068E-27" />
-      <entry key="S10" value="4.663436032731129E-14" />
-      <entry key="S30" value="3.599443337985077E-5" />
-      <entry key="S60" value="0.005999536097053739" />
-      <entry key="M2" value="0.07745667238562302" />
-      <entry key="M5" value="0.35943762347685965" />
-      <entry key="M10" value="0.5995311697291975" />
-      <entry key="M15" value="0.7110080394543433" />
-      <entry key="M30" value="0.8432129265223248" />
-      <entry key="H1" value="0.9182662612349018" />
-      <entry key="H2" value="0.9582621046639076" />
-      <entry key="H4" value="0.9789086293745232" />
-      <entry key="D1" value="0.9964534752652833" />
-      <entry key="W1" value="0.9994925818426684" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0000000000000036" />
+      <entry key="M5" value="1.000001694151655" />
+      <entry key="M10" value="1.0017256788807287" />
+      <entry key="M15" value="1.0227720363618709" />
+      <entry key="M30" value="1.4621834141252499" />
+      <entry key="H1" value="3.656364084117132" />
+      <entry key="H2" value="7.785021798889016" />
+      <entry key="H4" value="12.002105418582547" />
+      <entry key="D1" value="17.5722643143525" />
+      <entry key="W1" value="18.788490653481414" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5904963364005238" />
-      <entry key="MS500" value="0.9224385627720033" />
-      <entry key="S2" value="1.361029626455907" />
-      <entry key="S5" value="1.673581946953959" />
-      <entry key="S10" value="1.821826634289035" />
-      <entry key="S30" value="1.9394836834768991" />
-      <entry key="S60" value="2.091671924593113" />
-      <entry key="M2" value="3.0795990923941576" />
-      <entry key="M5" value="6.313352284906895" />
-      <entry key="M10" value="8.877833753642275" />
-      <entry key="M15" value="10.040571838804457" />
-      <entry key="M30" value="11.403025057690694" />
-      <entry key="H1" value="12.169794356332595" />
-      <entry key="H2" value="12.576645515824369" />
-      <entry key="H4" value="12.786218133380522" />
-      <entry key="D1" value="12.964073770534783" />
-      <entry key="W1" value="12.994860386984643" />
+      <entry key="MS100" value="3.814697265756117E-6" />
+      <entry key="MS500" value="0.08313533223330559" />
+      <entry key="S2" value="0.6965375234518182" />
+      <entry key="S5" value="1.2603950941306632" />
+      <entry key="S10" value="1.5765120682435123" />
+      <entry key="S30" value="1.8911123859708134" />
+      <entry key="S60" value="2.13618960986646" />
+      <entry key="M2" value="2.424291091812237" />
+      <entry key="M5" value="2.71968933812461" />
+      <entry key="M10" value="2.8582692477737504" />
+      <entry key="M15" value="3.0984946407344607" />
+      <entry key="M30" value="8.612502280792715" />
+      <entry key="H1" value="36.37779011428699" />
+      <entry key="H2" value="87.24790965474445" />
+      <entry key="H4" value="138.30510253321873" />
+      <entry key="D1" value="204.9988460525545" />
+      <entry key="W1" value="219.4833815598169" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8,
@@ -99,11 +133,18 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.FormPertemuan.executor": "Run",
+    "Application.FormPresensi.executor": "Run",
+    "Application.MenuUtama.executor": "Run",
+    "Application.UjiDaoPresensi.executor": "Run",
+    "Application.UjiPresensiGanda.executor": "Run",
+    "Application.UjiSkenarioGagal.executor": "Run",
     "Application.menupresensi.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
@@ -111,22 +152,77 @@
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/lenovo/Documents/GitHub/praktikum-presensi/src",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
-    "project.structure.last.edited": "Libraries",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
     "to.speed.mode.migration.done": "true"
   }
 }]]></component>
-  <component name="RunManager">
-    <configuration name="menupresensi" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="konsol.menupresensi" />
+  <component name="RunManager" selected="Application.UjiDaoPresensi">
+    <configuration name="FormPertemuan" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="gui.FormPertemuan" />
       <module name="praktikum-presensi" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="konsol.*" />
+          <option name="PATTERN" value="gui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MenuUtama" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="gui.MenuUtama" />
+      <module name="praktikum-presensi" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="gui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UjiDaoPresensi" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="uji.UjiDaoPresensi" />
+      <module name="praktikum-presensi" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="uji.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UjiPresensiGanda" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="uji.UjiPresensiGanda" />
+      <module name="praktikum-presensi" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="uji.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UjiSkenarioGagal" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="uji.UjiSkenarioGagal" />
+      <module name="praktikum-presensi" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="uji.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -136,7 +232,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.menupresensi" />
+        <item itemvalue="Application.UjiDaoPresensi" />
+        <item itemvalue="Application.UjiSkenarioGagal" />
+        <item itemvalue="Application.FormPertemuan" />
+        <item itemvalue="Application.MenuUtama" />
+        <item itemvalue="Application.UjiPresensiGanda" />
       </list>
     </recent_temporary>
   </component>
@@ -160,5 +260,13 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="pengubahan menu utama penambahan untuk modul lainya" />
+    <MESSAGE value="penambaan AturanBisnisException perombakan PresensiDao perbaikan FormPertemuan FormMataKuliah, dan perombakan menu utama pt3" />
+    <MESSAGE value="update PertemuanDao" />
+    <MESSAGE value="perbaikan FormPertemuan" />
+    <MESSAGE value="perbaikan koneksi database pada mahasiswa (upload mahasiswa sesuai permintaan karena terjadi kendala pada pemilik modul asli) menambahan UjiPresensiGanda untuk pengetesan aturan bisnis, dan perubahan base dao yang mana merupa dari ValidationException dan DataAccessException menjadi AppException seperti yang ada pada jobsheet" />
+    <option name="LAST_COMMIT_MESSAGE" value="perbaikan koneksi database pada mahasiswa (upload mahasiswa sesuai permintaan karena terjadi kendala pada pemilik modul asli) menambahan UjiPresensiGanda untuk pengetesan aturan bisnis, dan perubahan base dao yang mana merupa dari ValidationException dan DataAccessException menjadi AppException seperti yang ada pada jobsheet" />
   </component>
 </project>

@@ -1,5 +1,6 @@
 package dao;
 
+import db.koneksi;
 import exeption.AppException;
 import exeption.DataAccessException;
 import exeption.PresensiGandaException;
@@ -8,6 +9,7 @@ import model.Mahasiswa;
 import model.Pertemuan;
 import model.Presensi;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -62,16 +64,31 @@ public class PresensiDao extends BaseDao<Presensi> {
         return cariDengan("id_mahasiswa", idMahasiswa);
     }
 
-    // 4. Aturan bisnis: satu mahasiswa hanya boleh tercatat sekali per pertemuan
+    // 4. Simpan bertransaksi + kunci baris pertemuan agar tidak bentrok saat bersamaan
     @Override
     public void simpan(Presensi p) throws AppException {
         p.validasi();
+        try (Connection c = koneksi.buka()) {
+            c.setAutoCommit(false);
+            try {
+                Pertemuan pertemuan = pertemuanDao.kunci(c, p.getIdPertemuan());
+                if (pertemuan == null) {
+                    throw new ValidationException("pertemuan", "tidak ditemukan");
+                }
 
-        Pertemuan pertemuan = pertemuanDao.cariId(p.getIdPertemuan());
-        if (pertemuan == null) {
-            throw new ValidationException("pertemuan", "tidak ditemukan");
+                periksaAturan(p, pertemuan);
+                sisipkan(c, p);
+                c.commit();
+            } catch (AppException | SQLException e) {
+                c.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("gagal menyimpan data presensi", e);
         }
+    }
 
+    private void periksaAturan(Presensi p, Pertemuan pertemuan) throws AppException {
         Mahasiswa mahasiswa = mahasiswaDao.cariId(p.getIdMahasiswa());
         if (mahasiswa == null) {
             throw new ValidationException("mahasiswa", "tidak ditemukan");
@@ -82,7 +99,5 @@ public class PresensiDao extends BaseDao<Presensi> {
                 throw new PresensiGandaException(mahasiswa.getNama(), p.getIdPertemuan());
             }
         }
-
-        super.simpan(p);
     }
 }
