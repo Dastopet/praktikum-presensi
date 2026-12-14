@@ -1,13 +1,15 @@
 package exeption;
 
-import exeption.AppException;
-
+/** Operasi basis data gagal, padahal koneksi ke basis data dapat dibuka. */
 public class DataAccessException extends AppException {
+
     public DataAccessException(String pesan, Throwable penyebab) {
         super(pesan, penyebab);
     }
 
-    @Override public String pesanPengguna() {
-        return "Gagal menghubungi basis data. Hubungi petugas. (" + getMessage() + ")";
+    @Override
+    public String pesanPengguna() {
+        return "Operasi basis data gagal (" + getMessage()
+                + "). Kejadian ini sudah dicatat; hubungi petugas.";
     }
 }

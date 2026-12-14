@@ -37,6 +37,15 @@ public class Pertemuan extends BaseEntity {
         if (!nomor.matches("\\d+")) {
             throw new ValidationException("Nomor Pertemuan", "harus berupa angka");
         }
+        if (nomor == null || nomor.trim().isEmpty()) {
+            throw new ValidationException("Nomor Pertemuan", "tidak boleh kosong");
+        }
+        if (!nomor.matches("\\d+")) {
+            throw new ValidationException("Nomor Pertemuan", "harus berupa angka");
+        }
+        if (nomor.matches("0+")) {                       // <-- add this
+            throw new ValidationException("Nomor Pertemuan", "harus lebih dari nol");
+        }
 
         if (tanggal == null || tanggal.trim().isEmpty()) {
             throw new ValidationException("Tanggal", "tidak boleh kosong");

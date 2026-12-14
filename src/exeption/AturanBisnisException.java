@@ -10,6 +10,10 @@ public abstract class AturanBisnisException extends AppException {
         super(pesan);
     }
 
+    protected AturanBisnisException(String pesan, Throwable penyebab) {
+        super(pesan, penyebab);
+    }
+
     @Override
     public String pesanPengguna() {
         return "Ditolak: " + getMessage();

@@ -1,19 +1,27 @@
 package exeption;
 
-    public class ValidationException extends AppException {
-        private final String namaField;
+import java.util.logging.Level;
 
-        public ValidationException(String namaField, String pesan) {
-            super(pesan); this.namaField = namaField;
-        }
+/** Kesalahan validasi isian/parameter (tidak dicatat sebagai SEVERE). */
+public class ValidationException extends AppException {
+    private final String field;
 
-        public String getNamaField() {
-        return namaField;
-        }
-
-        @Override
-        public String pesanPengguna() {
-            return "Isian " + namaField + " tidak sah: " + getMessage();
-        }
-
+    public ValidationException(String field, String pesan) {
+        super("isian " + field + " tidak sah: " + pesan);
+        this.field = field;
     }
+
+    public ValidationException(String pesan) {
+        super(pesan);
+        this.field = null;
+    }
+
+    public String getField() {
+        return field;
+    }
+
+    @Override
+    public Level tingkatCatatan() {
+        return Level.FINE;
+    }
+}
