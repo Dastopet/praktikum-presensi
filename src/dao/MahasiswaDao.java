@@ -1,7 +1,7 @@
 package dao;
 
-import model.Mahasiswa;
-import exeption.DataAccessException;
+import Latihan.Mahasiswa;
+import exception.DataAccessException;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
