@@ -1,6 +1,8 @@
 package dao;
 
-import exeption.DataAccessException;
+import exception.AppException;
+import exception.DataAccessException;
+import exception.PertemuanGandaException;
 import model.Pertemuan;
 
 import java.sql.PreparedStatement;
@@ -53,5 +55,21 @@ public class PertemuanDao extends BaseDao<Pertemuan> {
 
     public List<Pertemuan> cariTopik(String topik) throws DataAccessException {
         return cariDengan("topik", topik);
+    }
+
+    // ---------- aturan bisnis modul pertemuan ----------
+
+    @Override
+    public void simpan(Pertemuan p) throws AppException {
+        p.validasi();
+
+        for (Pertemuan lain : cariMatakuliah(p.getMatakuliahId())) {
+            if (lain.getTanggal().equals(p.getTanggal())) {
+                throw new PertemuanGandaException(
+                        "Mata Kuliah ID " + p.getMatakuliahId(), p.getTanggal());
+            }
+        }
+
+        super.simpan(p);
     }
 }
