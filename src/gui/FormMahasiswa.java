@@ -20,7 +20,6 @@ public class FormMahasiswa extends BaseForm {
 
     private final MahasiswaDao dao = new MahasiswaDao();
 
-    // Jangan diberi nilai awal di sini agar tidak NullPointerException
     private JTextField txtNim;
     private JTextField txtNama;
     private JTextField txtKelas;
@@ -142,7 +141,7 @@ public class FormMahasiswa extends BaseForm {
 
     private void ubah() {
         if (idTerpilih == 0) {
-            pesan("Pilih dulu satu baris di tabel.");
+            pesan("Silahkan pilih dulu satu baris di tabel.");
             return;
         }
         try {

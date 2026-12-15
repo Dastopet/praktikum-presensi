@@ -1,6 +1,6 @@
 package konsol;
 
-import exception.AppException;
+import exeption.AppException;
 import model.Pertemuan;
 
 import java.util.List;

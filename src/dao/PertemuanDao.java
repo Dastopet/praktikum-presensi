@@ -1,8 +1,8 @@
 package dao;
 
-import exception.AppException;
-import exception.DataAccessException;
-import exception.PertemuanGandaException;
+import exeption.AppException;
+import exeption.DataAccessException;
+import exeption.PertemuanGandaException;
 import model.Pertemuan;
 
 import java.sql.PreparedStatement;

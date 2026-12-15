@@ -1,4 +1,4 @@
-package exception;
+package exeption;
 
 public class PertemuanGandaException extends AturanBisnisException {
     public PertemuanGandaException(String namaMatakuliah, String tanggal) {

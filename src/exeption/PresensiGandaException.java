@@ -2,14 +2,14 @@ package exeption;
 
 /**
  * Aturan tema Presensi Praktikum:
- * Satu mahasiswa hanya boleh tercatat satu kali presensi pada satu pertemuan yang sama.
+ * Satu mahasiswa hanya boleh satu kali presensi pada satu pertemuan yang sama.
  */
 public class PresensiGandaException extends AturanBisnisException {
     private final String namaMahasiswa;
     private final int idPertemuan;
 
     public PresensiGandaException(String namaMahasiswa, int idPertemuan) {
-        super(namaMahasiswa + " sudah tercatat presensinya pada pertemuan #" + idPertemuan);
+        super(namaMahasiswa + " presensi sudah tercatat pada pertemuan #" + idPertemuan);
         this.namaMahasiswa = namaMahasiswa;
         this.idPertemuan = idPertemuan;
     }

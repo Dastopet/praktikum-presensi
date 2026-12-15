@@ -11,28 +11,28 @@ public class UjiDaoPresensi {
         try {
             Presensi baru = new Presensi(1, 2, "Hadir");
             dao.simpan(baru);
-            System.out.println("[simpan            ] id dari AUTO_INCREMENT = " + baru.getId());
+            System.out.println("[simpan] id dari AUTO_INCREMENT = " + baru.getId());
 
             Presensi dibaca = dao.cariId(baru.getId());
-            System.out.println("[cariId            ] " + dibaca.label());
+            System.out.println("[cariId] " + dibaca.label());
 
             Presensi satuPertemuan = dao.cariSatuPertemuan(1);
-            System.out.println("[cariSatuPertemuan ] " + (satuPertemuan != null ? satuPertemuan.label() : "null"));
+            System.out.println("[cariSatuPertemuan] " + (satuPertemuan != null ? satuPertemuan.label() : "null"));
 
             dibaca.setStatus("Izin");
-            System.out.println("[ubah              ] berhasil? " + dao.ubah(dibaca));
+            System.out.println("[ubah] berhasil? " + dao.ubah(dibaca));
 
             List<Presensi> perPertemuan = dao.cariPertemuan(1);
-            System.out.println("[cariPertemuan     ] pertemuan 1 = " + perPertemuan.size() + " baris");
+            System.out.println("[cariPertemuan] pertemuan 1 = " + perPertemuan.size() + " baris");
             for (Presensi p : perPertemuan) {
                 System.out.println("  " + p.label());
             }
 
             List<Presensi> perMahasiswa = dao.cariMahasiswa(2);
-            System.out.println("[cariMahasiswa     ] mahasiswa 2 = " + perMahasiswa.size() + " baris");
+            System.out.println("[cariMahasiswa] mahasiswa 2 = " + perMahasiswa.size() + " baris");
 
             List<Presensi> kosong = dao.cariPertemuan(9999);
-            System.out.println("[cariPertemuan     ] pertemuan 9999 = " + kosong.size() + " baris");
+            System.out.println("[cariPertemuan] pertemuan 9999 = " + kosong.size() + " baris");
 
             System.out.println("[hapus             ] berhasil? " + dao.hapus(baru.getId()));
         } catch (AppException e) {
