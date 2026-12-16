@@ -2,10 +2,12 @@ package gui;
 
 import dao.PertemuanDao;
 import exeption.AppException;
+import exeption.ValidationException;
 import model.Pertemuan;
 
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -23,13 +25,14 @@ public class FormPertemuan extends BaseForm {
     private JTextField txtTanggal;
     private JTextField txtTopik;
     private JTextField txtMatakuliahId;
+    private JTextField txtCariTopik;
 
     private GenericTableModel<Pertemuan> model;
     private JTable tabel;
     private int idTerpilih;
 
     public FormPertemuan() {
-        super("Presensi Praktikum - Data Pertemuan", 720, 440);
+        super("Presensi Praktikum - Data Pertemuan", 740, 460);
         muatTabel();
     }
 
@@ -39,6 +42,7 @@ public class FormPertemuan extends BaseForm {
         txtTanggal = new JTextField();
         txtTopik = new JTextField();
         txtMatakuliahId = new JTextField();
+        txtCariTopik = new JTextField(16);
 
         String[] label = {"Nomor Pertemuan", "Tanggal", "Topik", "ID Matakuliah"};
         JComponent[] isian = {txtNomor, txtTanggal, txtTopik, txtMatakuliahId};
@@ -71,6 +75,20 @@ public class FormPertemuan extends BaseForm {
         panelTombol.add(btnUbah);
         panelTombol.add(btnHapus);
 
+        JButton btnCari = new JButton("Cari topik");
+        JButton btnSemua = new JButton("Tampilkan semua");
+        btnCari.addActionListener(e -> cariTopik());
+        btnSemua.addActionListener(e -> {
+            txtCariTopik.setText("");
+            muatTabel();
+        });
+
+        JPanel panelCari = new JPanel();
+        panelCari.add(new JLabel("Topik:"));
+        panelCari.add(txtCariTopik);
+        panelCari.add(btnCari);
+        panelCari.add(btnSemua);
+
         JPanel atas = new JPanel(new BorderLayout());
         atas.add(panelIsian("Isian Pertemuan", label, isian), BorderLayout.CENTER);
         atas.add(panelTombol, BorderLayout.SOUTH);
@@ -78,6 +96,7 @@ public class FormPertemuan extends BaseForm {
         setLayout(new BorderLayout(8, 8));
         add(atas, BorderLayout.NORTH);
         add(new JScrollPane(tabel), BorderLayout.CENTER);
+        add(panelCari, BorderLayout.SOUTH);
     }
 
     private void muatTabel() {
@@ -107,12 +126,12 @@ public class FormPertemuan extends BaseForm {
         txtMatakuliahId.setText(String.valueOf(p.getMatakuliahId()));
     }
 
-    private Pertemuan dariIsian() {
-        int mkId = 0;
+    private Pertemuan dariIsian() throws ValidationException {
+        int mkId;
         try {
             mkId = Integer.parseInt(txtMatakuliahId.getText().trim());
         } catch (NumberFormatException e) {
-            mkId = 0;
+            throw new ValidationException("ID Matakuliah", "harus berupa angka");
         }
         Pertemuan p = new Pertemuan(txtNomor.getText(), txtTanggal.getText(),
                 txtTopik.getText(), mkId);
@@ -165,6 +184,24 @@ public class FormPertemuan extends BaseForm {
                 muatTabel();
             } else {
                 pesan("Tidak ada baris yang terhapus.");
+            }
+        } catch (AppException e) {
+            tampilkanKesalahan(e);
+        }
+    }
+
+    private void cariTopik() {
+        String topik = txtCariTopik.getText().trim();
+        if (topik.isEmpty()) {
+            muatTabel();
+            return;
+        }
+//
+        try {
+            List<Pertemuan> hasil = dao.cariTopik(topik);
+            model.isiUlang(hasil);
+            if (hasil.isEmpty()) {
+                pesan("Tidak ada pertemuan dengan topik " + topik + ".");
             }
         } catch (AppException e) {
             tampilkanKesalahan(e);
