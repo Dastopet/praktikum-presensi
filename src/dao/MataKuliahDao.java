@@ -1,7 +1,9 @@
 package dao;
 
 import db.koneksi;
+import exeption.AppException;
 import exeption.DataAccessException;
+import exeption.MataKuliahGandaException;
 import model.MataKuliah;
 
 import java.sql.Connection;
@@ -46,6 +48,25 @@ public class MataKuliahDao extends BaseDao<MataKuliah> {
             }
         } catch (SQLException e) {
             throw new DataAccessException("gagal mencari data matakuliah", e);
+        }
+    }
+
+    @Override
+    public boolean ubah(MataKuliah m) throws AppException {
+        m.validasi();
+        MataKuliah ada = cariKode(m.getKode());
+        if (ada != null && ada.getId() != m.getId()) {
+            throw new MataKuliahGandaException(m.getKode());
+        }
+        String sql = "UPDATE matakuliah SET kode=?, nama=? WHERE id=?";
+        try (Connection c = koneksi.buka();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, m.getKode());
+            ps.setString(2, m.getNama());
+            ps.setInt(3, m.getId());
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            throw new DataAccessException("gagal mengubah matakuliah", e);
         }
     }
 }
