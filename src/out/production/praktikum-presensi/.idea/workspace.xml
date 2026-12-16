@@ -10,27 +10,35 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8db49cba-7958-4e60-8ce1-e19d8ed2486b" name="Changes" comment="perbaikan koneksi database pada mahasiswa (upload mahasiswa sesuai permintaan karena terjadi kendala pada pemilik modul asli) menambahan UjiPresensiGanda untuk pengetesan aturan bisnis, dan perubahan base dao yang mana merupa dari ValidationException dan DataAccessException menjadi AppException seperti yang ada pada jobsheet">
-      <change afterPath="$PROJECT_DIR$/.idea/artifacts/praktikum_presensi_jar.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/META-INF/MANIFEST.MF" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/exeption/DataDirujukException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/exeption/KoneksiGagalException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/presensi.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uji/Penguji.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uji/UjiSkenarioGagal.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/util/Catatan.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dao/BaseDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/dao/BaseDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dao/PresensiDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/dao/PresensiDao.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db/koneksi.java" beforeDir="false" afterPath="$PROJECT_DIR$/db/koneksi.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/exeption/AppException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/AppException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/exeption/AturanBisnisException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/AturanBisnisException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/exeption/DataAccessException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/DataAccessException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/DataDirujukException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/DataDirujukException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/KoneksiGagalException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/KoneksiGagalException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/PresensiGandaException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/PresensiGandaException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/exeption/ValidationException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/ValidationException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/gui/BaseForm.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/BaseForm.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/MenuUtama.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/MenuUtama.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/Pertemuan.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/Pertemuan.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/FormMahasiswa.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/FormMahasiswa.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/FormMataKuliah.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/FormMataKuliah.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/FormPresensi.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/FormPresensi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/konsol/MahasiswaKonsol.java" beforeDir="false" afterPath="$PROJECT_DIR$/konsol/MahasiswaKonsol.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/konsol/MataKuliahKonsol.java" beforeDir="false" afterPath="$PROJECT_DIR$/konsol/MataKuliahKonsol.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/konsol/MenuMataKuliah.java" beforeDir="false" afterPath="$PROJECT_DIR$/konsol/MenuMataKuliah.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/konsol/menupresensi.java" beforeDir="false" afterPath="$PROJECT_DIR$/konsol/menupresensi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/konsol/presensikonsol.java" beforeDir="false" afterPath="$PROJECT_DIR$/konsol/presensikonsol.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/BaseEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/BaseEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/Mahasiswa.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/Mahasiswa.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/MataKuliah.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/MataKuliah.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/Presensi.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/Presensi.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/praktikum-presensi/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/praktikum-presensi/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/uji/UjiDaoMataKuliah.java" beforeDir="false" afterPath="$PROJECT_DIR$/uji/UjiDaoMataKuliah.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/uji/UjiDaoPresensi.java" beforeDir="false" afterPath="$PROJECT_DIR$/uji/UjiDaoPresensi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/uji/UjiMahasiswaDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/uji/UjiMahasiswaDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/uji/UjiPresensiGanda.java" beforeDir="false" afterPath="$PROJECT_DIR$/uji/UjiPresensiGanda.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/uji/UjiSkenarioGagal.java" beforeDir="false" afterPath="$PROJECT_DIR$/uji/UjiSkenarioGagal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/util/Catatan.java" beforeDir="false" afterPath="$PROJECT_DIR$/util/Catatan.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -150,7 +158,7 @@
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/lenovo/Documents/GitHub/praktikum-presensi/src",
+    "last_opened_file_path": "C:/Users/HP/Documents/GitHub/praktikum-presensi/src",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -161,7 +169,8 @@
     "project.structure.last.edited": "Artifacts",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "to.speed.mode.migration.done": "true"
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RunManager" selected="Application.UjiDaoPresensi">
@@ -255,6 +264,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1794843414689</updated>
+      <workItem from="1797392669791" duration="342000" />
     </task>
     <servers />
   </component>

@@ -1,7 +1,6 @@
 
 package model;
 
-import model.BaseEntity;
 import exeption.ValidationException;
 
 /** MODUL MASTER: Mahasiswa. Pemilik: Ninda Syahfutri. */

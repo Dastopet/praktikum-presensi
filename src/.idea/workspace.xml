@@ -10,26 +10,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8db49cba-7958-4e60-8ce1-e19d8ed2486b" name="Changes" comment="perbaikan koneksi database pada mahasiswa (upload mahasiswa sesuai permintaan karena terjadi kendala pada pemilik modul asli) menambahan UjiPresensiGanda untuk pengetesan aturan bisnis, dan perubahan base dao yang mana merupa dari ValidationException dan DataAccessException menjadi AppException seperti yang ada pada jobsheet">
-      <change afterPath="$PROJECT_DIR$/.idea/artifacts/praktikum_presensi_jar.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/META-INF/MANIFEST.MF" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/exeption/DataDirujukException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/exeption/KoneksiGagalException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/presensi.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uji/Penguji.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uji/UjiSkenarioGagal.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/util/Catatan.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dao/BaseDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/dao/BaseDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dao/PresensiDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/dao/PresensiDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db/koneksi.java" beforeDir="false" afterPath="$PROJECT_DIR$/db/koneksi.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/exeption/AppException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/AppException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/exeption/AturanBisnisException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/AturanBisnisException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/exeption/DataAccessException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/DataAccessException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/exeption/ValidationException.java" beforeDir="false" afterPath="$PROJECT_DIR$/exeption/ValidationException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/BaseForm.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/BaseForm.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/MenuUtama.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/MenuUtama.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/Pertemuan.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/Pertemuan.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/Presensi.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/Presensi.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/AppException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/AturanBisnisException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/DataAccessException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/DataDirujukException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/KoneksiGagalException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/PertemuanGandaException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/PresensiGandaException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/exeption/ValidationException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/FormPertemuan.java" beforeDir="false" afterPath="$PROJECT_DIR$/gui/FormPertemuan.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/Mahasiswa.java" beforeDir="false" afterPath="$PROJECT_DIR$/model/Mahasiswa.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/praktikum-presensi/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/praktikum-presensi/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -150,7 +142,7 @@
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/lenovo/Documents/GitHub/praktikum-presensi/src",
+    "last_opened_file_path": "C:/Users/HP/Documents/GitHub/praktikum-presensi/src",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -161,10 +153,11 @@
     "project.structure.last.edited": "Artifacts",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "to.speed.mode.migration.done": "true"
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.UjiDaoPresensi">
+  <component name="RunManager" selected="Application.MenuUtama">
     <configuration name="FormPertemuan" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="gui.FormPertemuan" />
       <module name="praktikum-presensi" />
@@ -232,10 +225,10 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.MenuUtama" />
         <item itemvalue="Application.UjiDaoPresensi" />
         <item itemvalue="Application.UjiSkenarioGagal" />
         <item itemvalue="Application.FormPertemuan" />
-        <item itemvalue="Application.MenuUtama" />
         <item itemvalue="Application.UjiPresensiGanda" />
       </list>
     </recent_temporary>
@@ -255,6 +248,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1794843414689</updated>
+      <workItem from="1797392669791" duration="969000" />
     </task>
     <servers />
   </component>

@@ -4,7 +4,6 @@ import db.koneksi;
 import exeption.AppException;
 import exeption.DataAccessException;
 import exeption.DataDirujukException;
-import exeption.ValidationException;
 import model.BaseEntity;
 import util.Catatan;
 
