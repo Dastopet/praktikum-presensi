@@ -1,0 +1,9 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="praktikum-presensi:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/praktikum_presensi_jar</output-path>
+    <root id="archive" name="praktikum-presensi.jar">
+      <element id="module-output" name="praktikum-presensi" />
+      <element id="extracted-dir" path="$USER_HOME$/IdeaProjects/SiTiket/lib/mysql-connector-j-26.10.0.jar" path-in-jar="/" />
+    </root>
+  </artifact>
+</component>
