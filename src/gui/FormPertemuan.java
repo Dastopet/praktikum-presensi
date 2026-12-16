@@ -1,8 +1,8 @@
 package gui;
 
 import dao.PertemuanDao;
-import exception.AppException;
-import exception.ValidationException;
+import exeption.AppException;
+import exeption.ValidationException;
 import model.Pertemuan;
 
 import javax.swing.JButton;
