@@ -1,4 +1,4 @@
-package exception;
+package exeption;
 
 /** Aturan tema: kode mata kuliah tidak boleh sama dengan yang sudah terdaftar. */
 public class MataKuliahGandaException extends AturanBisnisException {
